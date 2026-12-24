@@ -107,7 +107,7 @@ int trail(){
     int mod;
     while (i!=rear){
         mod=(i+1)%trailsize;
-        DrawLineV(trailqueue[i],trailqueue[mod],ORANGE);
+        DrawLineV(trailqueue[i],trailqueue[mod],color);
         i=mod;
     }
     
