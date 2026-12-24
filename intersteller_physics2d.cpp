@@ -133,7 +133,7 @@ int render(){
 }
 };
 
-int actions(){
+int actions(std::vector<Planet>& planets){
     if(IsKeyPressed(KEY_F)){
         followsun =!followsun;
     }
@@ -145,6 +145,12 @@ int actions(){
     }
     if(IsKeyPressed(KEY_P)){
         pause = !pause;
+    }
+    if(IsKeyPressed(KEY_X)){
+        for(auto& plt:planets){
+            plt.front = -1;
+            plt.rear = -1;
+        }
     }
     if(TIME_SCALE <= 1866240000){
         if(TIME_SCALE >= 60 ){
@@ -233,7 +239,7 @@ int loop(){
     {
         //logic
         delta = GetFrameTime();
-        actions();
+        actions(planets);
         cameractrl(prevMousePos,camera,planets);
         FIXED_DT= sqrt(TIME_SCALE);
         
@@ -263,7 +269,7 @@ int loop(){
         EndMode2D();
         
         //hud
-        DrawText("drag with LMB to pan camera\nscroll to zoom\npress T to toggle trails\npress N to toggle networks\npress R to reset camera\npress F to follow sun\npress P to pause\npress UP or DOWN to change \nspeed", screenwidth-315, 15, 20, WHITE);
+        DrawText("drag with LMB to pan camera\nscroll to zoom\npress T to toggle trails\npress N to toggle networks\npress R to reset camera\npress F to follow sun\npress P to pause\npress UP or DOWN to change \nspeed\npress X to reset trails\n", screenwidth-315, 15, 20, WHITE);
         DrawFPS(15,15);
         DrawText(TextFormat("Frame Time: %f", delta), 15, 35, 20, WHITE);
         DrawText(TextFormat("Speed(Months/sec): %d",TIME_SCALE/(60*60*24*30)), 15, 55, 20, WHITE);
