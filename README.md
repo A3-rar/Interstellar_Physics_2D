@@ -13,3 +13,4 @@
 |UP/DOWN|Increase or decrease simualtion speed|
 |X|Press X to reset trailes|
 |ESC|Close application|
+|M|Press M to toggle screen mode fullscreen/windowmode|

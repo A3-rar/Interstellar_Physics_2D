@@ -10,9 +10,10 @@ bool vsync = true;
 bool antialiasing = true;
 
 int FPS = 144;
+int screenwidth = 1920;
+int screenheight = 1080;
 double accumulator = 0.0;
-constexpr int screenwidth = 1920;
-constexpr int screenheight = 1080;
+float trailfrequency = 25.0f; // Adjust this value to change the trail frequency, inversally affected
 constexpr double GC = 6.67430e-11; // m^3 / (kg * s^2)
 constexpr double AU_METERS = 1.495978707e11; //Astronomical unit
 constexpr double PIXELS_PER_AU = 7500;  // Adjust this value to change the simulation scale
@@ -23,7 +24,7 @@ static double FIXED_DT; // Simulated seconds advanced per physics update, sqrt o
 
 class Planet {
 public:
-static constexpr short trailsize = 10000; //length of the trail
+static constexpr int trailsize = 10000; //length of the trail
 int front = -1;
 int rear = -1;
 float radius;
@@ -77,7 +78,7 @@ int physics(double delta){
 int updateposition(double delta){
     position =  Vector2Add(position,Vector2Scale(velocity, static_cast<float>(delta)));
     
-    if( Vector2Distance(position,trailqueue[rear]) >= 100){  // change value to alter trail frequency, inversally proportional
+    if( Vector2Distance(position,trailqueue[rear]) >= trailfrequency){
         enqueue(position);
     }
     //bound();
@@ -152,6 +153,19 @@ int actions(std::vector<Planet>& planets){
             plt.rear = -1;
         }
     }
+    if(trailfrequency <=1000 && trailfrequency >= 0){
+        if(IsKeyPressed(KEY_LEFT_BRACKET)){
+            trailfrequency += 50.0f;
+        }
+        if(IsKeyPressed(KEY_RIGHT_BRACKET)){
+            trailfrequency -= 50.0f;
+        }
+    }else if(trailfrequency < 0){
+        trailfrequency = 0;
+    }else if(trailfrequency > 1000){
+        trailfrequency = 1000;
+    }
+
     if(TIME_SCALE <= 1866240000){
         if(TIME_SCALE >= 60 ){
             if(IsKeyPressed(KEY_UP)){
@@ -197,7 +211,10 @@ int cameractrl(Vector2& prevMousePos,Camera2D& camera,const std::vector<Planet>&
         }
         if(IsKeyPressed(KEY_R)){
             camera.target = {0,0};
-            camera.offset = {screenwidth/2,screenheight/2};
+            camera.offset = {static_cast<float>(screenwidth)/2.0f,static_cast<float>(screenheight)/2.0f};
+        }
+        if(IsKeyPressed(KEY_M)){
+            ToggleFullscreen();
         }
     return 0;
 }
@@ -208,7 +225,7 @@ int loop(){
     Camera2D camera{};
     camera.zoom = 0.09f;
     camera.target = {0,0};
-    camera.offset = {screenwidth/2,screenheight/2};
+    camera.offset = {static_cast<float>(screenwidth)/2.0f,static_cast<float>(screenheight)/2.0f};
     prevMousePos = GetMousePosition();
 
     std::vector<Planet> planets = {
@@ -269,16 +286,18 @@ int loop(){
         EndMode2D();
         
         //hud
-        DrawText("drag with LMB to pan camera\nscroll to zoom\npress T to toggle trails\npress N to toggle networks\npress R to reset camera\npress F to follow sun\npress P to pause\npress UP or DOWN to change \nspeed\npress X to reset trails\n", screenwidth-315, 15, 20, WHITE);
+        DrawText("-drag with LMB to pan camera\n-scroll to zoom\n-press T to toggle trails\n-press N to toggle networks\n-press R to reset camera\n-press F to follow sun\n-press P to pause\n-press UP or DOWN to change \nspeed\n-press X to reset trails\n-press M to toggle screenmode\n-press [/] to decrease/\nincrease trail frequency\n", screenwidth-320, 15, 20, WHITE);
         DrawFPS(15,15);
         DrawText(TextFormat("Frame Time: %f", delta), 15, 35, 20, WHITE);
         DrawText(TextFormat("Speed(Months/sec): %d",TIME_SCALE/(60*60*24*30)), 15, 55, 20, WHITE);
+
         EndDrawing();
     }
     return 0;
 }
 
 int main(){
+    
     // Initialize the window
     if(vsync){
         SetConfigFlags(FLAG_VSYNC_HINT);
@@ -286,9 +305,14 @@ int main(){
     if(antialiasing){
         SetConfigFlags(FLAG_MSAA_4X_HINT);
     }
+    SetConfigFlags(FLAG_FULLSCREEN_MODE);
     SetTargetFPS(FPS);
-    
-    InitWindow(GetMonitorWidth(0),GetMonitorHeight(0), "Space Physics System");
+
+    InitWindow(screenwidth,screenheight, "Space Physics System");
+    screenwidth = GetMonitorWidth(GetCurrentMonitor());
+    screenheight = GetMonitorHeight(GetCurrentMonitor());
+    SetWindowSize(screenwidth,screenheight);
+
     loop();
 
     // Close the window and clean up
