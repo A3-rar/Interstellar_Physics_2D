@@ -1,5 +1,6 @@
 ## C++ based, 2D Space Physics System which simulates basic astrophysics with the help of 2d graphics using the Raylib library
 
+### the executable is statically linked and can run on windows binary only
 
 |Controls|Description|
 |---|---|

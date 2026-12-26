@@ -8,7 +8,7 @@ bool networks = false;
 bool pause = false;
 bool vsync = true;
 bool antialiasing = true;
-
+    
 int FPS = 144;
 int screenwidth = 1920;
 int screenheight = 1080;
