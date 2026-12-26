@@ -14,3 +14,4 @@
 |X|Press X to reset trailes|
 |ESC|Close application|
 |M|Press M to toggle screen mode fullscreen/windowmode|
+|[/]|Decrease or increase trail frequency|
