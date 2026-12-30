@@ -12,7 +12,7 @@
 |F|Press F to follow sun|
 |P|Press P to pause simulation (pauses only physics)|
 |UP/DOWN|Increase or decrease simualtion speed|
-|X|Press X to reset trailes|
+|X|Press X to reset trails|
 |ESC|Close application|
 |M|Press M to toggle screen mode fullscreen/windowmode|
 |[/]|Decrease or increase trail frequency|
