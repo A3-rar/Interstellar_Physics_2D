@@ -81,25 +81,6 @@ int updateposition(double delta){
     if( Vector2Distance(position,trailqueue[rear]) >= trailfrequency){
         enqueue(position);
     }
-    //bound();
-    return 0;
-}
-
-int bound(){
-    //horizontal
-    if(position.x+radius >= screenwidth && velocity.x > 0 ){
-        velocity.x *= -1;
-    }
-    if(position.x-radius <= 0 && velocity.x < 0 ){
-        velocity.x *= -1;
-    }
-    //vertical
-    if(position.y+radius >= screenheight && velocity.y > 0){
-        velocity.y *= -1;
-    }
-    if(position.y-radius <= 0 && velocity.y < 0){
-        velocity.y *= -1;
-    }
     return 0;
 }
 
